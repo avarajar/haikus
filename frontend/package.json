@@ -50,7 +50,7 @@
     "@testing-library/jest-dom": "6.9.1",
     "identity-obj-proxy": "3.0.0",
     "cypress": "15.13.1",
-    "msw": "2.7.5"
+    "msw": "2.13.2"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
