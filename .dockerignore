@@ -1,0 +1,15 @@
+.git
+.github
+.constellation
+.husky
+*.md
+.env
+.env.*
+!.env.example
+docker-compose*.yml
+infra/
+scripts/
+database/
+**/__pycache__
+**/node_modules
+**/.venv

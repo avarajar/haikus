@@ -1,0 +1,64 @@
+{
+  "name": "haikus-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write src/",
+    "type-check": "tsc --noEmit",
+    "test": "jest --passWithNoTests",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:e2e": "cypress run",
+    "test:e2e:open": "cypress open",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "2.11.2",
+    "@sentry/react": "10.48.0",
+    "axios": "1.15.0",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "react-redux": "9.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.2.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@typescript-eslint/eslint-plugin": "8.58.2",
+    "@typescript-eslint/parser": "8.58.2",
+    "@vitejs/plugin-react": "6.0.1",
+    "eslint": "10.2.0",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "husky": "9.1.7",
+    "lint-staged": "15.4.3",
+    "prettier": "3.5.3",
+    "tailwindcss": "4.2.2",
+    "typescript": "6.0.2",
+    "vite": "8.0.8",
+    "jest": "30.3.0",
+    "@types/jest": "30.0.0",
+    "ts-jest": "29.4.9",
+    "jest-environment-jsdom": "30.3.0",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/jest-dom": "6.9.1",
+    "identity-obj-proxy": "3.0.0",
+    "cypress": "15.13.1",
+    "msw": "2.7.5"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "prettier --write"
+    ]
+  }
+}

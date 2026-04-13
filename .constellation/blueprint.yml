@@ -1,0 +1,100 @@
+# Constellation Project Blueprint
+# Generated: 2026-04-13
+# Use with: /constellation
+project:
+  name: haikus
+  description: A haikus project
+  outputDir: /Users/joselito/projects/haikus
+  mode: new
+  monorepo:
+    enabled: false
+    tool: null
+stack:
+  frontend:
+    framework: react
+    version: 19.2.5
+    language: typescript
+    css: tailwind
+    buildTool: vite
+    stateManagement: redux
+    packageManager: npm
+    linter: eslint
+  backend:
+    framework: django
+    version: 6.0.4
+    language: python
+    runtime: python
+    packageManager: uv
+    linter: ruff
+  database:
+    primary: postgresql
+    orm: null
+    cache: redis
+  infrastructure:
+    containerization: docker
+    orchestration: docker-compose
+    cicd: null
+    cloud:
+      - aws
+    cloudDeployModel:
+      aws: app-runner
+      azure: container-apps
+  testing:
+    unit: jest
+    e2e: cypress
+    api: postman
+  monitoring:
+    observability: datadog
+    logging: null
+    errorTracking: sentry
+  security:
+    enabled: true
+versions:
+  react: 19.2.5
+  tailwind: 4.2.2
+  vite: 8.0.8
+  redux: 2.11.2
+  django: 6.0.4
+  postgresql: '17.0'
+  redis: 7.4.0
+  docker: 27.0.0
+  docker-compose: 2.32.0
+  aws: '2024.1'
+  jest: 30.3.0
+  pytest: 9.0.3
+  cypress: 15.13.1
+  postman: '2024.1'
+  datadog: '2024.1'
+  sentry: 8.47.0
+  django-ninja: 1.6.2
+generation:
+  sampleCrud: true
+  crudEntity: Item
+  crudFields:
+    - name: title
+      type: string
+      required: true
+    - name: description
+      type: string
+      required: false
+    - name: completed
+      type: boolean
+      default: false
+  features:
+    - cors
+    - healthCheck
+    - errorHandling
+    - envConfig
+  docker:
+    multiStage: true
+    compose: true
+  ci:
+    lint: false
+    test: false
+    build: false
+    deploy: false
+
+github:
+  mode: existing
+  repoName: cikupo
+  existingRepo: https://github.com/avarajar/haikus

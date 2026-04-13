@@ -1,0 +1,214 @@
+{
+  "title": "Haikus — API Overview",
+  "description": "API latency, error rates, and infrastructure health for the Haikus project.",
+  "layout_type": "ordered",
+  "widgets": [
+    {
+      "definition": {
+        "title": "API Request Latency (p50 / p95 / p99)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "formulas": [
+              { "formula": "p50" },
+              { "formula": "p95" },
+              { "formula": "p99" }
+            ],
+            "queries": [
+              {
+                "name": "p50",
+                "data_source": "metrics",
+                "query": "p50:trace.django.request.duration{service:haikus,env:${DD_ENV}}"
+              },
+              {
+                "name": "p95",
+                "data_source": "metrics",
+                "query": "p95:trace.django.request.duration{service:haikus,env:${DD_ENV}}"
+              },
+              {
+                "name": "p99",
+                "data_source": "metrics",
+                "query": "p99:trace.django.request.duration{service:haikus,env:${DD_ENV}}"
+              }
+            ],
+            "response_format": "timeseries",
+            "style": {
+              "palette": "dog_classic"
+            }
+          }
+        ],
+        "yaxis": {
+          "label": "Duration (s)"
+        }
+      }
+    },
+    {
+      "definition": {
+        "title": "HTTP Error Rate (4xx + 5xx)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "formulas": [
+              { "formula": "errors / total * 100" }
+            ],
+            "queries": [
+              {
+                "name": "errors",
+                "data_source": "metrics",
+                "query": "sum:trace.django.request.errors{service:haikus,env:${DD_ENV}}.as_count()"
+              },
+              {
+                "name": "total",
+                "data_source": "metrics",
+                "query": "sum:trace.django.request.hits{service:haikus,env:${DD_ENV}}.as_count()"
+              }
+            ],
+            "response_format": "timeseries",
+            "style": {
+              "palette": "warm"
+            }
+          }
+        ],
+        "yaxis": {
+          "label": "Error %"
+        }
+      }
+    },
+    {
+      "definition": {
+        "title": "Request Throughput (req/s)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "queries": [
+              {
+                "name": "throughput",
+                "data_source": "metrics",
+                "query": "sum:trace.django.request.hits{service:haikus,env:${DD_ENV}}.as_rate()"
+              }
+            ],
+            "response_format": "timeseries",
+            "style": {
+              "palette": "cool"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "title": "PostgreSQL — Active Connections",
+        "type": "timeseries",
+        "requests": [
+          {
+            "queries": [
+              {
+                "name": "connections",
+                "data_source": "metrics",
+                "query": "avg:postgresql.connections{service:haikus,env:${DD_ENV}}"
+              }
+            ],
+            "response_format": "timeseries",
+            "style": {
+              "palette": "purple"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "title": "PostgreSQL — Query Duration (p95)",
+        "type": "timeseries",
+        "requests": [
+          {
+            "queries": [
+              {
+                "name": "query_duration",
+                "data_source": "metrics",
+                "query": "p95:trace.postgres.query.duration{service:haikus,env:${DD_ENV}}"
+              }
+            ],
+            "response_format": "timeseries"
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "title": "Redis — Commands per Second",
+        "type": "timeseries",
+        "requests": [
+          {
+            "queries": [
+              {
+                "name": "redis_ops",
+                "data_source": "metrics",
+                "query": "avg:redis.commands_processed{service:haikus,env:${DD_ENV}}.as_rate()"
+              }
+            ],
+            "response_format": "timeseries",
+            "style": {
+              "palette": "orange"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "title": "Redis — Memory Usage",
+        "type": "timeseries",
+        "requests": [
+          {
+            "queries": [
+              {
+                "name": "redis_mem",
+                "data_source": "metrics",
+                "query": "avg:redis.mem.used{service:haikus,env:${DD_ENV}}"
+              }
+            ],
+            "response_format": "timeseries"
+          }
+        ]
+      }
+    },
+    {
+      "definition": {
+        "title": "Redis — Cache Hit Rate",
+        "type": "query_value",
+        "requests": [
+          {
+            "formulas": [
+              { "formula": "hits / (hits + misses) * 100" }
+            ],
+            "queries": [
+              {
+                "name": "hits",
+                "data_source": "metrics",
+                "query": "sum:redis.stats.keyspace_hits{service:haikus,env:${DD_ENV}}.as_count()"
+              },
+              {
+                "name": "misses",
+                "data_source": "metrics",
+                "query": "sum:redis.stats.keyspace_misses{service:haikus,env:${DD_ENV}}.as_count()"
+              }
+            ]
+          }
+        ],
+        "precision": 1,
+        "autoscale": false,
+        "custom_unit": "%"
+      }
+    }
+  ],
+  "notify_list": [],
+  "reflow_type": "fixed",
+  "template_variables": [
+    {
+      "name": "env",
+      "prefix": "env",
+      "default": "*"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+.husky
+*.md
+.env
+.env.*
+.git
+.gitignore
+coverage
+.vscode
+.idea

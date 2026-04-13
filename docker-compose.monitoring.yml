@@ -1,0 +1,43 @@
+# =============================================================================
+# Haikus — Monitoring Compose Overlay
+# =============================================================================
+# Usage:
+#   docker compose -f docker-compose.monitoring.yml up -d
+#
+# This overlay adds the Datadog Agent for local development. It forwards
+# traces and metrics from the Django backend (running with ddtrace-run) to
+# Datadog's intake.
+
+services:
+  datadog-agent:
+    image: gcr.io/datadoghq/agent:7
+    container_name: haikus-datadog-agent
+    restart: unless-stopped
+    environment:
+      - DD_API_KEY=${DD_API_KEY}
+      - DD_SITE=${DD_SITE:-datadoghq.com}
+      - DD_ENV=${DD_ENV:-development}
+      - DD_APM_ENABLED=true
+      - DD_APM_NON_LOCAL_TRAFFIC=true
+      - DD_LOGS_ENABLED=true
+      - DD_LOGS_CONFIG_CONTAINER_COLLECT_ALL=true
+      - DD_DOGSTATSD_NON_LOCAL_TRAFFIC=true
+      - DD_CONTAINER_LABELS_AS_TAGS=true
+      - DD_TAGS=service:haikus project:haikus
+    volumes:
+      - ./monitoring/datadog/datadog.yaml:/etc/datadog-agent/datadog.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc/:/host/proc/:ro
+      - /sys/fs/cgroup/:/host/sys/fs/cgroup:ro
+    ports:
+      - "8126:8126"   # APM traces
+      - "8125:8125/udp" # DogStatsD metrics
+    healthcheck:
+      test: ["CMD-SHELL", "agent health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    labels:
+      com.datadoghq.ad.check_names: '["openmetrics"]'
+      com.datadoghq.ad.init_configs: '[{}]'

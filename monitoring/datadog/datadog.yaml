@@ -1,0 +1,59 @@
+# =============================================================================
+# Datadog Agent Configuration — Local Development
+# =============================================================================
+# Mount this file into the Datadog Agent container at /etc/datadog-agent/datadog.yaml
+# via docker-compose.monitoring.yml.
+
+# API key injected from environment
+api_key: ${DD_API_KEY}
+
+# Datadog site / region
+site: ${DD_SITE}
+
+# Hostname override for local dev
+hostname: haikus-local
+
+# ---------------------------------------------------------------------------
+# APM (Trace Collection)
+# ---------------------------------------------------------------------------
+apm_config:
+  enabled: true
+  # Listen on all interfaces so the Django container can reach the agent
+  apm_non_local_traffic: true
+  # Default receiver port
+  receiver_port: 8126
+  # Keep 100% of traces in development
+  max_traces_per_second: 200
+  # Analyzed spans for latency dashboards
+  analyzed_spans:
+    haikus|django.request: 1
+
+# ---------------------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------------------
+logs_enabled: true
+logs_config:
+  container_collect_all: true
+  auto_multi_line_detection: true
+
+# ---------------------------------------------------------------------------
+# Process Monitoring
+# ---------------------------------------------------------------------------
+process_config:
+  process_collection:
+    enabled: false
+
+# ---------------------------------------------------------------------------
+# Dogstatsd (Custom Metrics)
+# ---------------------------------------------------------------------------
+dogstatsd_config:
+  port: 8125
+  non_local_traffic: true
+
+# ---------------------------------------------------------------------------
+# Tags applied to all data
+# ---------------------------------------------------------------------------
+tags:
+  - service:haikus
+  - env:${DD_ENV}
+  - project:haikus

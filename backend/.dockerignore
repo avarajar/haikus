@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+.venv
+.env
+.env.*
+!.env.example
+*.md
+.git
+.gitignore
+tests
+.ruff_cache
+.pytest_cache
+.coverage
+.vscode
+.idea

@@ -1,0 +1,14 @@
+version: 1.0
+runtime: nodejs22
+build:
+  commands:
+    build:
+      - npm ci
+      - npm run build
+run:
+  command: npx serve dist -l 8080
+  network:
+    port: 8080
+  env:
+    - name: VITE_API_URL
+      value: "${VITE_API_URL}"
