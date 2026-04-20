@@ -40,7 +40,7 @@
     "lint-staged": "15.4.3",
     "prettier": "3.5.3",
     "tailwindcss": "4.2.2",
-    "typescript": "6.0.2",
+    "typescript": "6.0.3",
     "vite": "8.0.8",
     "jest": "30.3.0",
     "@types/jest": "30.0.0",
