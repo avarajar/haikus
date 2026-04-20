@@ -11,7 +11,7 @@ dependencies = [
     "redis==7.4.0",
     "psycopg[binary]==3.3.3",
     "sentry-sdk[django]==2.58.0",
-    "ddtrace==4.7.0",
+    "ddtrace==4.7.1",
     "python-dotenv==1.2.2",
 ]
 
